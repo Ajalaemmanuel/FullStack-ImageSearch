@@ -15,13 +15,26 @@
         <button type="submit" class="search-button">Search</button>
     </form>
 
-    <div id="image-results" class="image-grid" th:if="${imageUrls}">
-        <div th:each="url : ${imageUrls}" class="image-item">
-            <img th:src="${url}" alt="Search Result Image">
-        </div>
-    </div>
-
+            <div id="image-results" class="image-grid" th:if="${imageUrls}">
+                <div th:each="url : ${imageUrls}" class="image-item">
+                    <img th:src="${url}" alt="Search Result Image">
+                </div>
+            <div id="imageresults" class="image-grid" th:if="${photos}">
+                <div th:if="${#lists.isEmpty(photos)}" class="placeholder-text">
+                    <p>No results found for '<span th:text="${query}"></span>'.</p>
+                    <p>This may also happen if your API key is missing or invalid.</p>
+                </div>
+                <div th:each="photo : ${photos}" class="image-item">
+                    <img th:src="${photo.urls.small}" th:alt="${photo.alt_description}" alt="Search Result Image">
+                </div>
 </div>
-
+             <div th:unless="${imageUrls}" class="placeholder-text">
+             <p>Your search results will appear here.</p>
+         </div>
+            <div th:unless="${photos}" class="placeholder-text">
+                <p>Your search results will appear here.</p>
+            </div>
+</div>
 </body>
 </html>
+

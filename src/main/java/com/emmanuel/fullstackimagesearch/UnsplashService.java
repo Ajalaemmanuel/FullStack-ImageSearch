@@ -1,4 +1,4 @@
-package com.emmanuel.fullstackimagesearch.dto;
+package com.emmanuel.fullstackimagesearch;
 
 
 import com.emmanuel.fullstackimagesearch.dto.UnsplashSearchResponse;
@@ -20,7 +20,7 @@ public class UnsplashService {
     }
 
     public UnsplashSearchResponse searchPhotos(String query) {
-        if (accessKey == null || accessKey.equals("LzyLVgZJePEHzOeup55dYIMlE3vBIHSyZ15WiVGvOdg")) {
+        if (accessKey == null || accessKey.equals("YOUR_ACCESS_KEY_HERE")) {
             System.err.println("Unsplash API key is not configured. Please set it in application.properties.");
             return new UnsplashSearchResponse(); // Return an empty response
         }
