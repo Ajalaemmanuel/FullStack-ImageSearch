@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Search</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Image Search</h1>
+    <form action="/search" method="post" class="search-form">
+        <input type="text" name="query" placeholder="Enter search term..." class="search-input" th:value="${query}">
+        <button type="submit" class="search-button">Search</button>
+    </form>
+
+    <div id="image-results" class="image-grid" th:if="${imageUrls}">
+        <div th:each="url : ${imageUrls}" class="image-item">
+            <img th:src="${url}" alt="Search Result Image">
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
